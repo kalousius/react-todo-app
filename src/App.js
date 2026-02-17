@@ -3,6 +3,7 @@ import Home from "./Home";
 import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
 import React from "react";
 import About from "./About";
+import styles from "./App.css";
 
 function App() {
   return (
@@ -27,18 +28,5 @@ function App() {
     </Router>
   );
 }
-const styles = {
-  nav: {
-    display: "flex",
-    justifyContent: "center",
-    gap: "20px",
-    marginBottom: "20px",
-  },
-  link: {
-    textDecoration: "none",
-    color: "#333",
-    fontSize: "18px",
-  },
-};
 
 export default App;

@@ -2,24 +2,15 @@ import { useState, useEffect } from "react";
 
 function Todo() {
   const [task, setTask] = useState(""); // Single task input
-  const [tasks, setTasks] = useState([]); // List of tasks
+  const [tasks, setTasks] = useState(() => {
+    const saved = localStorage.getItem("tasks");
+    return saved ? JSON.parse(saved) : [];
+  }); // List of tasks - loads from localStorage on mount
   const [error, setError] = useState(""); // Error message
   const [success, setSuccess] = useState(""); // Success message
   const [focus, setFocus] = useState(false); // Input focus state
 
   const MAX_TASK_LENGTH = 100; // Maximum task length
-
-  // Load tasks from localStorage on component mount
-  useEffect(() => {
-    const savedTasks = localStorage.getItem("tasks");
-    if (savedTasks) {
-      try {
-        setTasks(JSON.parse(savedTasks));
-      } catch (error) {
-        console.error("Error loading tasks from localStorage:", error);
-      }
-    }
-  }, []); // Empty dependency array - runs only on mount
 
   // Save tasks to localStorage whenever tasks change
   useEffect(() => {
